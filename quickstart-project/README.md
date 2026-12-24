@@ -1,6 +1,7 @@
 # AgentCore pin smoke build
 
 This Maven project is the version-pin build validation preflight for the course. It checks that the exact course pins resolve and compile together.
+It also starts a Spring 4.2.1 application context and runs `SetupApplicationTests.contextLoads()`, so the runtime starter and AgentCore Memory dependencies participate in a real application-context startup rather than only dependency resolution.
 
 Pins:
 
