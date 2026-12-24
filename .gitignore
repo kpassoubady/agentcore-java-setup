@@ -3,3 +3,5 @@ node_modules/
 .env
 dist/
 build/
+.aws-identity-check.tmp
+.maven-smoke.tmp

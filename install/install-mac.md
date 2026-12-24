@@ -84,7 +84,7 @@ Verify identity:
 aws sts get-caller-identity
 ```
 
-Expected output: a JSON object containing the sandbox account and an ARN. Do not paste access keys or session tokens. Account values and the required region are open customer preflight items.
+Expected output: a JSON object containing the sandbox account and an ARN. Do not paste access keys or session tokens.
 
 ## 6. Docker
 

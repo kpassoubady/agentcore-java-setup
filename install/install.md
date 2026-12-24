@@ -62,4 +62,4 @@ If your mirror requires authentication, use Maven settings credentials stored lo
 
 ## AWS credential timing
 
-The course sandbox credential source and account model are not yet confirmed. Before class, obtain credentials only through the approved course account process. Do not commit access keys, session tokens, account numbers, environment files, or AWS CLI configuration containing secrets.
+Before class, obtain credentials only through the approved course account process. Do not commit access keys, session tokens, account numbers, environment files, or AWS CLI configuration containing secrets.
