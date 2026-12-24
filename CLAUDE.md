@@ -24,7 +24,7 @@ cd .. && ./verify/verify.sh
 On Windows, run:
 
 ```powershell
-.\verify\verify.ps1
+powershell -ExecutionPolicy Bypass -File .\verify\verify.ps1
 ```
 
 The smoke build must print `BUILD SUCCESS` and `AGENTCORE_PIN_SMOKE_BUILD_READY`. A final verification script summary must be `SUMMARY: PASS` for the complete environment.

@@ -4,12 +4,18 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
-import org.springaicommunity.agentcore.memory.AgentCoreMemoryProperties;
+import org.springaicommunity.agentcore.memory.session.AgentCoreSessionRepository;
 import org.springaicommunity.agentcore.ping.AgentCoreTaskTracker;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-@SpringBootTest(classes = SetupApplication.class)
+@SpringBootTest(
+    classes = SetupApplication.class,
+    properties = {
+        "agentcore.memory.memory-id=test-memory",
+        "agentcore.memory.session.enabled=true"
+    }
+)
 class SetupApplicationTests {
 
     @Autowired
@@ -26,6 +32,6 @@ class SetupApplicationTests {
 
     @Test
     void memoryBeanIsAvailable() {
-        assertThat(applicationContext.getBean(AgentCoreMemoryProperties.class)).isNotNull();
+        assertThat(applicationContext.getBean(AgentCoreSessionRepository.class)).isNotNull();
     }
 }

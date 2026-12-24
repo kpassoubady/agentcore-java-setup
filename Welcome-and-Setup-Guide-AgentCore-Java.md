@@ -74,14 +74,14 @@ Lab 2.1 supplies an ARM64 Dockerfile and remote-build path, so do not install Do
 
 | Resource | Link |
 |---|---|
-| Course Catalog | [v8 outline](https://github.com/kpassoubady/agentcore-java-setup/blob/main/catalog/v8-outline-Building-Production-Ready-Agents-with-Amazon-Bedrock-AgentCore.md) |
-| Installation Overview | [install/install.md](https://github.com/kpassoubady/agentcore-java-setup/blob/main/install/install.md) |
-| macOS Guide | [install/install-mac.md](https://github.com/kpassoubady/agentcore-java-setup/blob/main/install/install-mac.md) |
-| Windows Guide | [install/install-win.md](https://github.com/kpassoubady/agentcore-java-setup/blob/main/install/install-win.md) |
-| Linux Guide | [install/install-linux.md](https://github.com/kpassoubady/agentcore-java-setup/blob/main/install/install-linux.md) |
-| Smoke Build | [quickstart-project](https://github.com/kpassoubady/agentcore-java-setup/tree/main/quickstart-project) |
-| macOS/Linux Verifier | [verify/verify.sh](https://github.com/kpassoubady/agentcore-java-setup/blob/main/verify/verify.sh) |
-| Windows Verifier | [verify/verify.ps1](https://github.com/kpassoubady/agentcore-java-setup/blob/main/verify/verify.ps1) |
+| Course Catalog | [v8 outline](catalog/v8-outline-Building-Production-Ready-Agents-with-Amazon-Bedrock-AgentCore.md) |
+| Installation Overview | [install/install.md](install/install.md) |
+| macOS Guide | [install/install-mac.md](install/install-mac.md) |
+| Windows Guide | [install/install-win.md](install/install-win.md) |
+| Linux Guide | [install/install-linux.md](install/install-linux.md) |
+| Smoke Build | [quickstart-project](quickstart-project/) |
+| macOS/Linux Verifier | [verify/verify.sh](verify/verify.sh) |
+| Windows Verifier | [verify/verify.ps1](verify/verify.ps1) |
 
 ## Troubleshooting
 

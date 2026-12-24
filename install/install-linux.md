@@ -32,6 +32,8 @@ Set `JAVA_HOME` explicitly:
 export JAVA_HOME="$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")"
 grep -qxF 'export JAVA_HOME="$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")"' ~/.bashrc ||
   echo 'export JAVA_HOME="$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")"' >> ~/.bashrc
+grep -qxF 'export PATH="$JAVA_HOME/bin:$PATH"' ~/.bashrc ||
+  echo 'export PATH="$JAVA_HOME/bin:$PATH"' >> ~/.bashrc
 export PATH="$JAVA_HOME/bin:$PATH"
 javac -version
 ```
@@ -65,6 +67,10 @@ cd /tmp
 wget https://archive.apache.org/dist/maven/maven-3/3.9.9/binaries/apache-maven-3.9.9-bin.tar.gz
 sudo mkdir -p /opt/maven
 sudo tar -xzf apache-maven-3.9.9-bin.tar.gz -C /opt/maven --strip-components=1
+grep -qxF 'export MAVEN_HOME=/opt/maven' ~/.bashrc ||
+  echo 'export MAVEN_HOME=/opt/maven' >> ~/.bashrc
+grep -qxF 'export PATH="$MAVEN_HOME/bin:$PATH"' ~/.bashrc ||
+  echo 'export PATH="$MAVEN_HOME/bin:$PATH"' >> ~/.bashrc
 export MAVEN_HOME=/opt/maven
 export PATH="$MAVEN_HOME/bin:$PATH"
 mvn -version
@@ -109,7 +115,7 @@ cd /tmp
 case "$(uname -m)" in
   x86_64) curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip" ;;
   aarch64|arm64) curl "https://awscli.amazonaws.com/awscli-exe-linux-aarch64.zip" -o "awscliv2.zip" ;;
-  *) echo "Unsupported architecture: $(uname -m)"; echo "Stop: use a supported x86_64 or arm64 system."; exit 1 ;;
+  *) echo "Unsupported architecture: $(uname -m)"; echo "Stop: use a supported x86_64 or arm64 system."; ;;
 esac
 unzip -q awscliv2.zip
 sudo ./aws/install --update

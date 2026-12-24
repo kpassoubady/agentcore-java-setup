@@ -1,8 +1,5 @@
 {
     "java.compile.nullAnalysis.mode": "disabled",
-    "markdown.marp.themes": [
-        "./assets/theme.css"
-    ],
     "markdown.marp.html": "all",
     "github.copilot.advanced": {
         "excludeFiles": [
