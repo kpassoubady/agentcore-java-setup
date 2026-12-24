@@ -1,19 +1,34 @@
-# Project Overview
+# AgentCore Java setup repository
 
-Standalone pre-class environment setup and verification repository for **Building Production-Ready Agents with Amazon Bedrock AgentCore (Java)**.
+This is the standalone pre-class setup repository for **Building Production-Ready Agents with Amazon Bedrock AgentCore**.
 
-## Directory Layout
+## Repository layout
 
-- `llm-context/`: Working memory for LLM agents and people: roadmap, specs, stories, issues, todos, research, hand-off, artifacts, done. See `llm-context/README.md`.
+- `catalog/`: byte-for-byte copy of the authoritative course outline.
+- `install/`: installation overview and macOS, Windows, and Linux guides.
+- `quickstart-project/`: Maven preflight project for exact course dependency pins.
+- `verify/`: bash and PowerShell workstation verification scripts.
+- `Welcome-and-Setup-Guide-AgentCore-Java.md`: student-facing setup entry point.
+- `README.md`: repository entry point.
 
-## Verification Steps
+## Key verification commands
 
-TBD
+```bash
+java -version
+mvn -version
+aws sts get-caller-identity
+cd quickstart-project && mvn clean test
+cd .. && ./verify/verify.sh
+```
 
-## Content Guidelines
+On Windows, run:
 
-TBD
+```powershell
+.\verify\verify.ps1
+```
 
-## Workflow
+The smoke build must print `BUILD SUCCESS` and `AGENTCORE_PIN_SMOKE_BUILD_READY`. A final verification script summary must be `SUMMARY: PASS` for the complete environment.
 
-Plan in `llm-context/` (roadmap, then epics, specs, stories), build stories with `/feature-factory`, then move finished work to `llm-context/done/`. Create a missing `llm-context/` folder with `mkdir -p` plus a short `README.md` when first needed. Only edit `llm-context/` before or after a `/feature-factory --batch` run, never during one.
+## Standalone-content convention
+
+Keep setup content self-contained. Link only to files or folders in this repository. Do not copy labs, secrets, credentials, environment files, internal notes, or machine-specific paths here. Do not mention sibling repositories or add a Related Repositories section.
