@@ -62,10 +62,15 @@ git config --global --get core.autocrlf
 
 Lab materials are provided in class. Do not clone a lab repository or expect a repository URL before the delivery model is confirmed.
 
-Enable long paths for Maven and Git if the organization permits it:
+Optional, organization-approved Git long paths:
 
 ```powershell
 git config --global core.longpaths true
+```
+
+Optional Windows registry setting (requires administrator elevation):
+
+```powershell
 New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" `
   -Name LongPathsEnabled -Value 1 -PropertyType DWord -Force
 ```
@@ -75,7 +80,13 @@ New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" `
 ```powershell
 winget install Amazon.AWSCLI
 aws --version
-aws configure
+$env:AWS_REGION="<REGION>"
+```
+
+If the course supplies SSO, configure it first:
+
+```powershell
+aws configure sso
 $env:AWS_REGION="<REGION>"
 ```
 

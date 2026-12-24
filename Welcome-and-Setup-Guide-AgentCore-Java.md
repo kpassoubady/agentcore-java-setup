@@ -6,7 +6,7 @@ To ensure a smooth and productive learning experience, please complete the setup
 
 - [Course catalog and outline](https://github.com/kpassoubady/agentcore-java-setup/blob/main/catalog/v8-outline-Building-Production-Ready-Agents-with-Amazon-Bedrock-AgentCore.md)
 
-This two-day, sequential instructor-led course is delivered in 16 hours of instruction, including breaks and lunch. The Java 21 toolchain uses Spring Boot 4.2.1, Spring AI 2.1.1, the AWS SDK for Java 2.61.6, and Spring AI AgentCore 2.4.1.
+This two-day, sequential instructor-led course is scheduled for 16 hours across two days, including breaks and lunch. The Java 21 toolchain uses Spring Boot 4.2.1, Spring AI 2.1.1, the AWS SDK for Java 2.61.6, and Spring AI AgentCore 2.4.1.
 
 ## 🛠️ Pre-Class Setup (Required)
 

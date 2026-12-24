@@ -12,9 +12,11 @@ Set `JAVA_HOME` for the current and future shells:
 
 ```bash
 export JAVA_HOME=$(/usr/libexec/java_home -v 21)
-echo 'export JAVA_HOME=$(/usr/libexec/java_home -v 21)' >> ~/.zshrc
 export PATH="$JAVA_HOME/bin:$PATH"
-echo 'export PATH="$JAVA_HOME/bin:$PATH"' >> ~/.zshrc
+grep -qxF 'export JAVA_HOME=$(/usr/libexec/java_home -v 21)' ~/.zshrc ||
+  echo 'export JAVA_HOME=$(/usr/libexec/java_home -v 21)' >> ~/.zshrc
+grep -qxF 'export PATH="$JAVA_HOME/bin:$PATH"' ~/.zshrc ||
+  echo 'export PATH="$JAVA_HOME/bin:$PATH"' >> ~/.zshrc
 java -version
 ```
 
@@ -70,11 +72,11 @@ aws --version
 Configure the sandbox credentials using the source supplied for the course:
 
 ```bash
-aws configure
+aws configure sso
 export AWS_REGION="<REGION>"
 ```
 
-Sso-based or temporary sandbox credentials may require `aws configure sso` or named AWS profiles instead of access keys. The AWS credentials must come from the course sandbox process, not from personal or production accounts.
+When the course process provides SSO, start with `aws configure sso`. When it provides temporary credentials or a named profile instead, use that supplied process. Access-key variables and `aws configure` are appropriate only when explicitly instructed by the course. The AWS credentials must come from the course sandbox process, not from personal or production accounts.
 
 Verify identity:
 
