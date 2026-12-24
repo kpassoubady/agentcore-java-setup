@@ -67,7 +67,7 @@ Lab 2.1 supplies an ARM64 Dockerfile and remote-build path, so do not install Do
 - [ ] Install AWS CLI v2.
 - [ ] Wait for the course credentials and region to be provided before class.
 - [ ] Run `cd quickstart-project && mvn clean test` before class; expect `BUILD SUCCESS` and `AGENTCORE_PIN_SMOKE_BUILD_READY`.
-- [ ] Run `./verify/verify.sh` on macOS/Linux or `.\verify\verify.ps1` on Windows.
+- [ ] Run `./verify/verify.sh` on macOS/Linux or `powershell -ExecutionPolicy Bypass -File .\verify\verify.ps1` on Windows.
 - [ ] Confirm the final single summary is `SUMMARY: PASS` and paste it to the instructor if requested.
 
 ## 📚 Quick Links
