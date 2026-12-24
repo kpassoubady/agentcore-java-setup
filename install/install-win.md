@@ -90,7 +90,7 @@ aws configure sso
 $env:AWS_REGION="<REGION>"
 ```
 
-The course sandbox credential source and account model are open preflight items. Use the named profile or SSO process supplied for the course rather than personal or production credentials.
+Credentials and region are provided before class. Use the named profile or SSO process supplied for the course rather than personal or production credentials.
 
 Verify:
 
