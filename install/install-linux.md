@@ -8,10 +8,16 @@ Ubuntu/Debian:
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y wget apt-transport-https
-# Add the Eclipse Adoptium repository using the process approved by your organization,
-# or install the organization-approved JDK 21 package.
+sudo apt-get install -y wget gpg
+sudo mkdir -p /etc/apt/keyrings
+wget -qO - https://packages.adoptium.net/artifactory/api/gpg/key/public |
+  sudo gpg --dearmor -o /etc/apt/keyrings/adoptium.gpg
+echo "deb [signed-by=/etc/apt/keyrings/adoptium.gpg] https://packages.adoptium.net/artifactory/deb $(. /etc/os-release && echo "$VERSION_CODENAME") main" |
+  sudo tee /etc/apt/sources.list.d/adoptium.list
+sudo apt-get update
+sudo apt-get install -y temurin-21-jdk
 java -version
+javac -version
 ```
 
 Fedora/RHEL:
@@ -23,11 +29,10 @@ sudo dnf install -y java-21-openjdk-devel
 Set `JAVA_HOME` explicitly:
 
 ```bash
-readlink -f "$(command -v java)"
-export JAVA_HOME="/usr/lib/jvm/java-21-openjdk"
-echo 'export JAVA_HOME="/usr/lib/jvm/java-21-openjdk"' >> ~/.bashrc
+export JAVA_HOME="$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")"
+grep -qxF 'export JAVA_HOME="$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")"' ~/.bashrc ||
+  echo 'export JAVA_HOME="$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")"' >> ~/.bashrc
 export PATH="$JAVA_HOME/bin:$PATH"
-java -version
 javac -version
 ```
 
@@ -40,13 +45,29 @@ Expected output: JDK 21 and a vendor line for Temurin or the approved distributi
 Ubuntu/Debian:
 
 ```bash
-sudo apt-get install -y maven
+cd /tmp
+wget https://dlcdn.apache.org/maven/maven-3/3.9.9/binaries/apache-maven-3.9.9-bin.tar.gz
+sudo mkdir -p /opt/maven
+sudo tar -xzf apache-maven-3.9.9-bin.tar.gz -C /opt/maven --strip-components=1
+grep -qxF 'export MAVEN_HOME=/opt/maven' ~/.bashrc ||
+  echo 'export MAVEN_HOME=/opt/maven' >> ~/.bashrc
+grep -qxF 'export PATH="$MAVEN_HOME/bin:$PATH"' ~/.bashrc ||
+  echo 'export PATH="$MAVEN_HOME/bin:$PATH"' >> ~/.bashrc
+export MAVEN_HOME=/opt/maven
+export PATH="$MAVEN_HOME/bin:$PATH"
+mvn -version
 ```
 
 Fedora/RHEL:
 
 ```bash
-sudo dnf install -y maven
+cd /tmp
+wget https://dlcdn.apache.org/maven/maven-3/3.9.9/binaries/apache-maven-3.9.9-bin.tar.gz
+sudo mkdir -p /opt/maven
+sudo tar -xzf apache-maven-3.9.9-bin.tar.gz -C /opt/maven --strip-components=1
+export MAVEN_HOME=/opt/maven
+export PATH="$MAVEN_HOME/bin:$PATH"
+mvn -version
 ```
 
 Required floor: Maven 3.9.9. Configure corporate proxy/mirror values in `~/.m2/settings.xml` as described in [the overview](install.md#corporate-proxy-and-mirror-settings).
@@ -87,9 +108,17 @@ Do not add machine-specific paths or credentials to Git.
 
 ## 5. AWS CLI v2
 
-Use the AWS CLI v2 installer for your distribution. Download and verify only from the AWS CLI installation documentation approved by your organization. Then verify:
+On Ubuntu/Debian or Fedora/RHEL, install AWS CLI v2 for the detected architecture:
 
 ```bash
+cd /tmp
+case "$(uname -m)" in
+  x86_64) curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip" ;;
+  aarch64|arm64) curl "https://awscli.amazonaws.com/awscli-exe-linux-aarch64.zip" -o "awscliv2.zip" ;;
+  *) echo "Unsupported architecture: $(uname -m)"; return 1 ;;
+esac
+unzip -q awscliv2.zip
+sudo ./aws/install --update
 aws --version
 aws configure
 export AWS_REGION="<REGION>"
