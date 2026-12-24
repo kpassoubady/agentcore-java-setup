@@ -14,11 +14,11 @@ Open a new PowerShell window. Set `JAVA_HOME` as a machine or user environment v
 
 ```powershell
 $jdk = (Get-Command java).Source
-& $jdk -XshowSettings:properties -version 2>&1 |
-  Select-String "java.home"
+$javaHome = (& $jdk -XshowSettings:properties -version 2>&1 |
+  Select-String "java.home").Line.Split("=", 2)[1].Trim()
 [Environment]::SetEnvironmentVariable(
   "JAVA_HOME",
-  "C:\Program Files\Eclipse Adoptium\jdk-21",
+  $javaHome,
   "User"
 )
 ```
@@ -119,5 +119,5 @@ The first run downloads dependencies and may take several minutes. Corporate ant
 From the setup repository:
 
 ```powershell
-.\verify\verify.ps1
+powershell -ExecutionPolicy Bypass -File .\verify\verify.ps1
 ```
