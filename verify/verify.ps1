@@ -26,6 +26,25 @@ try {
 }
 
 try {
+  $javacOutput = (& javac -version 2>&1 | Out-String)
+  if ($javacOutput -match "javac\s+21(?:[.]\d+)*") {
+    Add-Pass "javac 21"
+  } else {
+    Add-Fail "javac 21" "Install guide section 1"
+  }
+} catch {
+  Add-Fail "javac" "Install guide section 1"
+}
+
+if ($env:JAVA_HOME -and (Test-Path (Join-Path $env:JAVA_HOME "bin\java.exe")) -and (Test-Path (Join-Path $env:JAVA_HOME "bin\javac.exe"))) {
+  Add-Pass "JAVA_HOME"
+} elseif ($env:JAVA_HOME) {
+  Add-Fail "JAVA_HOME" "Point JAVA_HOME to the JDK 21 installation"
+} else {
+  Add-Fail "JAVA_HOME" "Set JAVA_HOME to the JDK 21 installation"
+}
+
+try {
   $mavenOutput = (& mvn -version 2>&1 | Out-String)
   if ($mavenOutput -match "Apache Maven\s+(\d+)\.(\d+)\.(\d+)") {
     $major = [int]$Matches[1]
@@ -51,23 +70,49 @@ if ((Get-Command code -ErrorAction SilentlyContinue) -or (Get-Command idea -Erro
 
 if (Get-Command git -ErrorAction SilentlyContinue) {
   Add-Pass "Git"
+  $lineEndings = (& git config --global --get core.autocrlf 2>&1 | Out-String).Trim()
+  if ($lineEndings -eq "true" -or $lineEndings -eq "input") {
+    Add-Pass "Git line endings (core.autocrlf=$lineEndings)"
+  } else {
+    Add-Fail "Git line endings" "Install guide section 4"
+  }
 } else {
   Add-Fail "Git" "Install guide section 4"
 }
 
 if (Get-Command aws -ErrorAction SilentlyContinue) {
-  Add-Pass "AWS CLI v2"
-  $identityOutput = (& aws sts get-caller-identity 2>&1 | Out-String)
-  if ($LASTEXITCODE -eq 0) {
-    Add-Pass "AWS sandbox identity"
+  $awsOutput = (& aws --version 2>&1 | Out-String)
+  if ($awsOutput -match "aws-cli/2(?:[.]|$)") {
+    Add-Pass "AWS CLI v2"
   } else {
-    Add-Fail "AWS sandbox identity" "Install guide section 5"
+    Add-Fail "AWS CLI v2" "Install guide section 5"
   }
 } else {
   Add-Fail "AWS CLI v2" "Install guide section 5"
 }
 
-if (Get-Command docker -ErrorAction SilentlyContinue -or Get-Command podman -ErrorAction SilentlyContinue) {
+if (($env:AWS_REGION -or $env:AWS_DEFAULT_REGION) -and $env:AWS_PROFILE) {
+  Add-Pass "AWS day-of-class region and profile"
+} elseif ($env:AWS_REGION -or $env:AWS_DEFAULT_REGION) {
+  Add-Pass "AWS day-of-class region"
+  Write-Output "SKIP | AWS named profile | Set AWS_PROFILE if the supplied course process uses a named profile"
+} elseif ($env:AWS_PROFILE) {
+  Add-Pass "AWS day-of-class profile"
+  Write-Output "SKIP | AWS region | Set AWS_REGION or AWS_DEFAULT_REGION to the region supplied for class"
+} else {
+  Write-Output "SKIP | AWS region/profile | Credentials and region are provided before class"
+}
+
+if (Get-Command aws -ErrorAction SilentlyContinue) {
+  $identityOutput = (& aws sts get-caller-identity 2>&1 | Out-String)
+  if ($LASTEXITCODE -eq 0) {
+    Add-Pass "AWS sandbox identity"
+  } else {
+    Write-Output "SKIP | AWS sandbox identity | Credential-dependent day-of-class check"
+  }
+}
+
+if ((Get-Command docker -ErrorAction SilentlyContinue) -or (Get-Command podman -ErrorAction SilentlyContinue)) {
   Add-Pass "Docker/Podman (optional local container check)"
 } else {
   Write-Output "SKIP | Docker/Podman | not required for Lab 2.1 remote-build path"

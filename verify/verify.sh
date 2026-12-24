@@ -13,9 +13,11 @@ fail() {
   failed=1
   failures="${failures}${failures:+, }$1"
 }
+skip() { printf 'SKIP | %s | %s\n' "$1" "$2"; }
 
 printf 'Course setup verification (bash)\n'
 
+java_major=""
 if java -version >/dev/null 2>&1; then
   java_major="$(java -XshowSettings:properties -version 2>&1 | awk -F'= ' '/java.specification.version/{print $2}' | head -n 1)"
   if [ "$java_major" = "21" ]; then
@@ -25,6 +27,23 @@ if java -version >/dev/null 2>&1; then
   fi
 else
   fail "JDK 21" "Install guide section 1"
+fi
+
+if command -v javac >/dev/null 2>&1; then
+  javac_major="$(javac -version 2>&1 | awk '{print $2}' | cut -d. -f1)"
+  if [ "$javac_major" = "21" ]; then
+    pass "javac 21"
+  else
+    fail "javac 21 (found ${javac_major:-unknown})" "Install guide section 1"
+  fi
+else
+  fail "javac" "Install guide section 1"
+fi
+
+if [ -n "${JAVA_HOME:-}" ] && [ -x "$JAVA_HOME/bin/java" ] && [ -x "$JAVA_HOME/bin/javac" ]; then
+  pass "JAVA_HOME"
+else
+  fail "JAVA_HOME" "Set JAVA_HOME to the JDK 21 installation"
 fi
 
 if mvn -version >/dev/null 2>&1; then
@@ -47,26 +66,50 @@ fi
 
 if git --version >/dev/null 2>&1; then
   pass "Git"
+  git_line_endings="$(git config --global --get core.autocrlf 2>/dev/null || true)"
+  if [ "$git_line_endings" = "input" ] || [ "$git_line_endings" = "true" ]; then
+    pass "Git line endings (core.autocrlf=$git_line_endings)"
+  else
+    fail "Git line endings" "Install guide section 4"
+  fi
 else
   fail "Git" "Install guide section 4"
 fi
 
 if aws --version >/dev/null 2>&1; then
-  pass "AWS CLI v2"
-  if aws sts get-caller-identity >"$repo_root/.aws-identity-check.tmp" 2>&1; then
-    pass "AWS sandbox identity"
+  aws_version="$(aws --version 2>&1)"
+  if printf '%s' "$aws_version" | grep -Eq 'aws-cli/2([.]|$)'; then
+    pass "AWS CLI v2"
   else
-    fail "AWS sandbox identity" "Install guide section 5"
+    fail "AWS CLI v2" "Install guide section 5"
   fi
-  rm -f "$repo_root/.aws-identity-check.tmp"
 else
   fail "AWS CLI v2" "Install guide section 5"
 fi
 
+if [ -n "${AWS_REGION:-${AWS_DEFAULT_REGION:-}}" ] && [ -n "${AWS_PROFILE:-}" ]; then
+  pass "AWS day-of-class region and profile"
+elif [ -n "${AWS_REGION:-${AWS_DEFAULT_REGION:-}}" ]; then
+  pass "AWS day-of-class region"
+  skip "AWS named profile" "Set AWS_PROFILE if the supplied course process uses a named profile"
+elif [ -n "${AWS_PROFILE:-}" ]; then
+  pass "AWS day-of-class profile"
+  skip "AWS region" "Set AWS_REGION or AWS_DEFAULT_REGION to the region supplied for class"
+else
+  skip "AWS region/profile" "Credentials and region are provided before class"
+fi
+
+if aws sts get-caller-identity >"$repo_root/.aws-identity-check.tmp" 2>&1; then
+  pass "AWS sandbox identity"
+else
+  skip "AWS sandbox identity" "Credential-dependent day-of-class check"
+fi
+rm -f "$repo_root/.aws-identity-check.tmp"
+
 if command -v docker >/dev/null 2>&1 || command -v podman >/dev/null 2>&1; then
   pass "Docker/Podman (optional local container check)"
 else
-  printf 'SKIP | Docker/Podman | not required for Lab 2.1 remote-build path\n'
+  skip "Docker/Podman" "not required for Lab 2.1 remote-build path"
 fi
 
 if (cd "$repo_root/quickstart-project" && mvn clean test) >"$repo_root/.maven-smoke.tmp" 2>&1; then
