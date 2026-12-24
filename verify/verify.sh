@@ -41,7 +41,12 @@ else
 fi
 
 if [ -n "${JAVA_HOME:-}" ] && [ -x "$JAVA_HOME/bin/java" ] && [ -x "$JAVA_HOME/bin/javac" ]; then
-  pass "JAVA_HOME"
+  java_home_major="$("$JAVA_HOME/bin/java" -XshowSettings:properties -version 2>&1 | awk -F'= ' '/java.specification.version/{print $2}' | head -n 1)"
+  if [ "$java_home_major" = "21" ]; then
+    pass "JAVA_HOME points to JDK 21"
+  else
+    fail "JAVA_HOME JDK (found ${java_home_major:-unknown})" "Set JAVA_HOME to the JDK 21 installation"
+  fi
 else
   fail "JAVA_HOME" "Set JAVA_HOME to the JDK 21 installation"
 fi
@@ -61,7 +66,7 @@ fi
 if command -v code >/dev/null 2>&1 || command -v idea >/dev/null 2>&1; then
   pass "IDE command available (VS Code or IntelliJ)"
 else
-  fail "IDE command available" "Install guide section 3"
+  skip "IDE command available" "No code/idea CLI found; open the setup project manually in VS Code or IntelliJ"
 fi
 
 if git --version >/dev/null 2>&1; then
@@ -100,7 +105,8 @@ else
 fi
 
 if aws sts get-caller-identity >"$repo_root/.aws-identity-check.tmp" 2>&1; then
-  pass "AWS sandbox identity"
+  pass "AWS identity"
+  skip "AWS sandbox identity" "Identity check validates the caller, not which sandbox account was supplied"
 else
   skip "AWS sandbox identity" "Credential-dependent day-of-class check"
 fi

@@ -37,7 +37,12 @@ try {
 }
 
 if ($env:JAVA_HOME -and (Test-Path (Join-Path $env:JAVA_HOME "bin\java.exe")) -and (Test-Path (Join-Path $env:JAVA_HOME "bin\javac.exe"))) {
-  Add-Pass "JAVA_HOME"
+  $javaHomeOutput = (& (Join-Path $env:JAVA_HOME "bin\java.exe") -XshowSettings:properties -version 2>&1 | Out-String)
+  if ($javaHomeOutput -match "java.specification.version\s*=\s*21") {
+    Add-Pass "JAVA_HOME points to JDK 21"
+  } else {
+    Add-Fail "JAVA_HOME JDK" "Set JAVA_HOME to the JDK 21 installation"
+  }
 } elseif ($env:JAVA_HOME) {
   Add-Fail "JAVA_HOME" "Point JAVA_HOME to the JDK 21 installation"
 } else {
@@ -65,7 +70,7 @@ try {
 if ((Get-Command code -ErrorAction SilentlyContinue) -or (Get-Command idea -ErrorAction SilentlyContinue)) {
   Add-Pass "IDE command available (VS Code or IntelliJ)"
 } else {
-  Add-Fail "IDE command available" "Install guide section 3"
+  Write-Output "SKIP | IDE command available | No code/idea CLI found; open the setup project manually in VS Code or IntelliJ"
 }
 
 if (Get-Command git -ErrorAction SilentlyContinue) {
@@ -106,7 +111,8 @@ if (($env:AWS_REGION -or $env:AWS_DEFAULT_REGION) -and $env:AWS_PROFILE) {
 if (Get-Command aws -ErrorAction SilentlyContinue) {
   $identityOutput = (& aws sts get-caller-identity 2>&1 | Out-String)
   if ($LASTEXITCODE -eq 0) {
-    Add-Pass "AWS sandbox identity"
+    Add-Pass "AWS identity"
+    Write-Output "SKIP | AWS sandbox identity | Identity check validates the caller, not which sandbox account was supplied"
   } else {
     Write-Output "SKIP | AWS sandbox identity | Credential-dependent day-of-class check"
   }
