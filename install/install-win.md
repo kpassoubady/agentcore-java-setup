@@ -60,13 +60,7 @@ git config --global init.defaultBranch main
 git config --global --get core.autocrlf
 ```
 
-Clone the course lab project when the course-delivery process provides its URL:
-
-```powershell
-git clone "<LAB_REPOSITORY_URL>" "$env:USERPROFILE\agentcore-course-labs"
-Set-Location "$env:USERPROFILE\agentcore-course-labs"
-git status
-```
+Lab materials are provided in class. Do not clone a lab repository or expect a repository URL before the delivery model is confirmed.
 
 Enable long paths for Maven and Git if the organization permits it:
 

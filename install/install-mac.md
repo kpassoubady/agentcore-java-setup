@@ -56,13 +56,7 @@ git config --global init.defaultBranch main
 git config --global --get core.autocrlf
 ```
 
-Clone the course lab project when the course-delivery process provides its URL:
-
-```bash
-git clone "<LAB_REPOSITORY_URL>" ~/agentcore-course-labs
-cd ~/agentcore-course-labs
-git status
-```
+Lab materials are provided in class. Do not clone a lab repository or expect a repository URL before the delivery model is confirmed.
 
 Do not add machine-specific paths or credentials to Git.
 
