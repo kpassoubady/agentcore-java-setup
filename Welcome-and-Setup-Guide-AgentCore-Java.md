@@ -19,7 +19,6 @@ Complete the installation guide and run the verification script before class.
 | IntelliJ IDEA or VS Code | Java tooling enabled | Import the Maven project |
 | Git | Current supported release | `git --version` |
 | AWS CLI | AWS CLI v2 | `aws --version`, `aws sts get-caller-identity` |
-| Docker | Not required by default for Lab 2.1 | Remote-build path only |
 | Course pin smoke build | Exact pins must resolve and compile | `mvn clean test` |
 
 Use the [installation overview](https://github.com/kpassoubady/agentcore-java-setup/blob/main/install/install.md), [macOS guide](https://github.com/kpassoubady/agentcore-java-setup/blob/main/install/install-mac.md), [Windows guide](https://github.com/kpassoubady/agentcore-java-setup/blob/main/install/install-win.md), or [Linux guide](https://github.com/kpassoubady/agentcore-java-setup/blob/main/install/install-linux.md).
@@ -52,10 +51,6 @@ aws sts get-caller-identity
 Do not assume trace access or an instructor evaluation account. Lab 6.1 provides fallback trace and log evidence. AgentCore evaluation is instructor-routed and is not a learner-provisioned service.
 
 No long-term Memory provisioning is required or performed in this setup. Lab 5.1 uses short-term Memory only.
-
-### Docker
-
-Lab 2.1 supplies an ARM64 Dockerfile and remote-build path, so do not install Docker Desktop by default. Docker or a local container runtime is only needed when a later lab explicitly requires a local container workflow.
 
 ## ✅ Checklist Before Class
 
@@ -112,3 +107,7 @@ Lab 2.1 supplies an ARM64 Dockerfile and remote-build path, so do not install Do
 If you encounter any issues during setup, please don't hesitate to reach out before the training day.
 
 Looking forward to seeing you in class! 🚀
+
+---
+
+> **Note (Docker):** You do not need Docker on your laptop for this course. Lab 2.1 uses the course's ARM64 Dockerfile, and AWS builds the image remotely. A local container runtime is only needed if a later lab explicitly says so.
