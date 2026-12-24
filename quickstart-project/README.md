@@ -25,3 +25,5 @@ Required success evidence:
 - The output includes `AGENTCORE_PIN_SMOKE_BUILD_READY`.
 
 Do not report the pin preflight as passed until a real run prints both markers.
+
+These smoke-build markers are separate from the workstation verifier result. The verifier reports success only as `SUMMARY: PASS`.

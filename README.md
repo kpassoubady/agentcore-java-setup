@@ -21,4 +21,4 @@ Read [catalog/v8-outline-Building-Production-Ready-Agents-with-Amazon-Bedrock-Ag
 
 Run [quickstart-project/README.md](quickstart-project/README.md), then run `verify/verify.sh` on macOS/Linux or `verify/verify.ps1` on Windows.
 
-Expected success marker: `SUMMARY: PASS`
+The quickstart smoke build succeeds only when it prints both `BUILD SUCCESS` and `AGENTCORE_PIN_SMOKE_BUILD_READY`. The workstation verifier is a separate check: success is printed as `SUMMARY: PASS`.

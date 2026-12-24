@@ -37,19 +37,19 @@ The Maven import order is Spring AI, AWS SDK, then AgentCore. Do not use `spring
 
 > The first Maven run downloads dependencies and can take several minutes. Run it before class. Corporate firewalls, proxies, private mirrors, and antivirus products can block downloads.
 
-### Pin preflight result
+### Smoke-build result
 
-The pins pass preflight only when the smoke build prints `BUILD SUCCESS` and `AGENTCORE_PIN_SMOKE_BUILD_READY`. This project produced those markers during the customer setup preflight. The learner must still run it locally before class because dependency access and corporate proxy policy differ by workstation.
+The exact dependency pins pass only when the smoke build prints `BUILD SUCCESS` and `AGENTCORE_PIN_SMOKE_BUILD_READY`. Run the smoke build locally before class because dependency access and corporate proxy policy differ by workstation.
 
 ### AWS and Day-of-Class services
 
-Obtain the course sandbox credentials only through the approved course process. Set the region supplied for the class. A credential-dependent identity check is required:
+Course credentials and the AWS region will be provided before class. Use the approved course process and profile or SSO configuration supplied with them. A credential-dependent identity check is used on class day:
 
 ```bash
 aws sts get-caller-identity
 ```
 
-The sandbox account model, region, instructor-provided service endpoints, live trace access, and instructor evaluation account are open preflight items. Do not assume trace access or an instructor evaluation account. Lab 6.1 provides fallback trace and log evidence. AgentCore evaluation is instructor-routed and is not a learner-provisioned service.
+Do not assume trace access or an instructor evaluation account. Lab 6.1 provides fallback trace and log evidence. AgentCore evaluation is instructor-routed and is not a learner-provisioned service.
 
 No long-term Memory provisioning is required or performed in this setup. Lab 5.1 uses short-term Memory only.
 
@@ -64,9 +64,8 @@ Lab 2.1 supplies an ARM64 Dockerfile and remote-build path, so do not install Do
 - [ ] Configure Maven proxy/mirror settings when required by your organization.
 - [ ] Install IntelliJ IDEA or VS Code and Java tooling; import the setup Maven project.
 - [ ] Install Git and configure line endings (`core.autocrlf`).
-- [ ] Install AWS CLI v2 and obtain course sandbox credentials through the approved process.
-- [ ] Set the course AWS region.
-- [ ] Run `aws sts get-caller-identity` and confirm the sandbox ARN.
+- [ ] Install AWS CLI v2.
+- [ ] Wait for the course credentials and region to be provided before class.
 - [ ] Run `cd quickstart-project && mvn clean test` before class; expect `BUILD SUCCESS` and `AGENTCORE_PIN_SMOKE_BUILD_READY`.
 - [ ] Run `./verify/verify.sh` on macOS/Linux or `.\verify\verify.ps1` on Windows.
 - [ ] Confirm the final single summary is `SUMMARY: PASS` and paste it to the instructor if requested.
