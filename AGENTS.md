@@ -1,1 +1,1 @@
-See CLAUDE.md for project overview, directory layout, verification steps, and content guidelines.
+Follow the repository instructions in [CLAUDE.md](CLAUDE.md).

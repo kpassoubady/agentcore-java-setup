@@ -1,5 +1,24 @@
-# agentcore-java-setup
+# Building Production-Ready Agents with Amazon Bedrock AgentCore
 
-Standalone pre-class environment setup and verification repository for *Building Production-Ready Agents with Amazon Bedrock AgentCore* (Java 21, Spring Boot 4.2, Spring AI 2.1, AWS SDK for Java 2.x).
+This is the standalone pre-class setup repository for the two-day Java course. It contains the installation instructions and workstation verification needed before class.
 
-Use this repository before class to install prerequisites and verify your workstation is ready for the hands-on labs.
+## Start Here
+
+Follow [Welcome-and-Setup-Guide-AgentCore-Java.md](Welcome-and-Setup-Guide-AgentCore-Java.md).
+
+## Course Outline
+
+Read [catalog/v8-outline-Building-Production-Ready-Agents-with-Amazon-Bedrock-AgentCore.md](catalog/v8-outline-Building-Production-Ready-Agents-with-Amazon-Bedrock-AgentCore.md).
+
+## Installation Guides
+
+- [Installation overview](install/install.md)
+- [macOS](install/install-mac.md)
+- [Windows](install/install-win.md)
+- [Linux](install/install-linux.md)
+
+## Verify Your Setup
+
+Run [quickstart-project/README.md](quickstart-project/README.md), then run `verify/verify.sh` on macOS/Linux or `powershell -ExecutionPolicy Bypass -File .\verify\verify.ps1` on Windows.
+
+The quickstart smoke build succeeds only when it prints both `BUILD SUCCESS` and `AGENTCORE_PIN_SMOKE_BUILD_READY`. The workstation verifier is a separate check: success is printed as `SUMMARY: PASS`.
