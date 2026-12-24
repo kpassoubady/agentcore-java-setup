@@ -8,7 +8,7 @@ Ubuntu/Debian:
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y wget gpg
+sudo apt-get install -y curl unzip wget gpg
 sudo mkdir -p /etc/apt/keyrings
 wget -qO - https://packages.adoptium.net/artifactory/api/gpg/key/public |
   sudo gpg --dearmor -o /etc/apt/keyrings/adoptium.gpg
@@ -23,7 +23,7 @@ javac -version
 Fedora/RHEL:
 
 ```bash
-sudo dnf install -y java-21-openjdk-devel
+sudo dnf install -y curl unzip java-21-openjdk-devel
 ```
 
 Set `JAVA_HOME` explicitly:
@@ -46,7 +46,7 @@ Ubuntu/Debian:
 
 ```bash
 cd /tmp
-wget https://dlcdn.apache.org/maven/maven-3/3.9.9/binaries/apache-maven-3.9.9-bin.tar.gz
+wget https://archive.apache.org/dist/maven/maven-3/3.9.9/binaries/apache-maven-3.9.9-bin.tar.gz
 sudo mkdir -p /opt/maven
 sudo tar -xzf apache-maven-3.9.9-bin.tar.gz -C /opt/maven --strip-components=1
 grep -qxF 'export MAVEN_HOME=/opt/maven' ~/.bashrc ||
@@ -62,7 +62,7 @@ Fedora/RHEL:
 
 ```bash
 cd /tmp
-wget https://dlcdn.apache.org/maven/maven-3/3.9.9/binaries/apache-maven-3.9.9-bin.tar.gz
+wget https://archive.apache.org/dist/maven/maven-3/3.9.9/binaries/apache-maven-3.9.9-bin.tar.gz
 sudo mkdir -p /opt/maven
 sudo tar -xzf apache-maven-3.9.9-bin.tar.gz -C /opt/maven --strip-components=1
 export MAVEN_HOME=/opt/maven
@@ -109,13 +109,25 @@ cd /tmp
 case "$(uname -m)" in
   x86_64) curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip" ;;
   aarch64|arm64) curl "https://awscli.amazonaws.com/awscli-exe-linux-aarch64.zip" -o "awscliv2.zip" ;;
-  *) echo "Unsupported architecture: $(uname -m)"; return 1 ;;
+  *) echo "Unsupported architecture: $(uname -m)"; echo "Stop: use a supported x86_64 or arm64 system."; exit 1 ;;
 esac
 unzip -q awscliv2.zip
 sudo ./aws/install --update
 aws --version
-aws configure
+```
+
+Configure the sandbox credentials using the source supplied for the course. When SSO is supplied, start with SSO:
+
+```bash
+aws configure sso
 export AWS_REGION="<REGION>"
+```
+
+When the course process provides a named profile or temporary credentials instead of SSO, use that supplied process. Access-key variables and `aws configure` are appropriate only when explicitly instructed. The AWS credentials must come from the course sandbox process, not from personal or production accounts.
+
+Verify identity:
+
+```bash
 aws sts get-caller-identity
 ```
 
