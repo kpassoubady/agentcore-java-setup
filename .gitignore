@@ -5,3 +5,4 @@ dist/
 build/
 .aws-identity-check.tmp
 .maven-smoke.tmp
+target/
