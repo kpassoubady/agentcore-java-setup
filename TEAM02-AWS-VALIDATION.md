@@ -28,7 +28,7 @@ Complete these checks before starting AWS validation:
 
 The instructor will share `team-02.env` through a restricted Google Drive folder:
 
-- **Restricted Drive folder:** `[DRIVE_LINK_PLACEHOLDER — insert before sending, never commit real link or credentials]`
+- **Restricted Drive folder:** `[GOOGLE DRIVE LINK - will be shared to one representative, send your google email to kangs@kavinschool.com]`  
 
 Download `team-02.env` to a temporary local folder outside any git repository (for example, `~/Downloads/team-02.env` on macOS/Linux or `$HOME\Downloads\team-02.env` on Windows).
 
@@ -197,13 +197,12 @@ This call hits the `bedrock-agentcore` data-plane endpoint directly (distinct fr
 - **Command:**
 
   ```bash
-  aws bedrock-agentcore list-sessions \
+  aws bedrock-agentcore list-actors \
     --memory-id "$MEMORY_ID" \
-    --actor-id validation-check \
     --region "$AWS_REGION"
   ```
 
-- **Expected result:** Succeeds with HTTP 200 and returns JSON containing `"sessionSummaries": []` (an empty list is expected on a fresh sandbox).
+- **Expected result:** Succeeds with HTTP 200 and returns JSON containing `"actorSummaries": []` (an empty list is expected on a fresh sandbox).
 - **If it fails, report:** Step `5.5`, exact error code (for example, `AccessDeniedException`, `SSLError`, or connection reset), and note whether Steps `5.1`–`5.4` succeeded while `5.5` failed (which often indicates a firewall rule blocking the data-plane host). Never report credentials.
 
 ## 6. Cleanup
@@ -259,7 +258,7 @@ Copy this checklist into your message to the instructor and fill in each line (d
 - [ ] Step 5.2 AgentCore Memory (`list-memories`, `get-memory`): PASS / FAIL
 - [ ] Step 5.3 CodeBuild project (`batch-get-projects`): PASS / FAIL
 - [ ] Step 5.4 ECR repository (`describe-repositories`): PASS / FAIL
-- [ ] Step 5.5 AgentCore Memory data-plane read (`list-sessions`): PASS / FAIL
+- [ ] Step 5.5 AgentCore Memory data-plane read (`list-actors`): PASS / FAIL
 - [ ] Local `team-02.env` deleted and shell variables unset: YES / NO
 - **Laptop OS and version:** (for example, macOS 15, Windows 11, Ubuntu 24.04)
 - **AWS CLI version:** (from `aws --version`)
